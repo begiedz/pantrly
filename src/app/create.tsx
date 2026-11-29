@@ -312,12 +312,7 @@ export default function CreateScreen() {
       }
 
       successHaptic();
-
-      if (isEditing) {
-        router.back();
-      } else {
-        router.replace('/');
-      }
+      router.back();
     } catch (error) {
       console.error('Failed to save pantry item', error);
       errorHaptic();

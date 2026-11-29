@@ -8,7 +8,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        header: (props) => <Header {...props} />,
+        header: (props) => <Header {...props} showBackButton={false} />,
       }}
       tabBar={(props) => <TabBar {...props} />}
     >

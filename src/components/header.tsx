@@ -7,13 +7,20 @@ import { Appbar } from 'react-native-paper';
 
 import { impactHaptic } from '@/lib/haptics';
 
-type HeaderProps = NativeStackHeaderProps | BottomTabHeaderProps;
+type HeaderProps = (NativeStackHeaderProps | BottomTabHeaderProps) & {
+  showBackButton?: boolean;
+};
 
 type HeaderRight = (props: { canGoBack: boolean }) => ReactNode;
 
-export default function Header({ navigation, route, options }: HeaderProps) {
+export default function Header({
+  navigation,
+  route,
+  options,
+  showBackButton = true,
+}: HeaderProps) {
   const title = getHeaderTitle(options, route.name);
-  const canGoBack = navigation.canGoBack();
+  const canGoBack = showBackButton && navigation.canGoBack();
 
   const headerRight = options.headerRight as HeaderRight | undefined;
   const rightAction = headerRight?.({ canGoBack });
