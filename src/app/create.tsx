@@ -12,6 +12,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -42,7 +43,6 @@ import {
   deleteProductImage,
   downloadProductImageToStorage,
 } from '@/lib/images/productImages';
-import { useResponsiveLayout } from '@/lib/layout';
 import mapApiProductToEntity from '@/lib/mappers/productMapper';
 import {
   addProduct,
@@ -73,7 +73,8 @@ function param(value?: string | string[]) {
 
 export default function CreateScreen() {
   const theme = useTheme();
-  const { width, isWideLayout, contentPadding } = useResponsiveLayout();
+  const { width } = useWindowDimensions();
+  const isWideLayout = width >= 768;
   const params = useLocalSearchParams<{
     id?: string | string[];
     barcode?: string | string[];
@@ -96,7 +97,9 @@ export default function CreateScreen() {
     product?.barcode ?? param(params.barcode) ?? '',
   );
   const [name, setName] = useState(product?.name ?? param(params.name) ?? '');
-  const [brand, setBrand] = useState(product?.brand ?? param(params.brand) ?? '');
+  const [brand, setBrand] = useState(
+    product?.brand ?? param(params.brand) ?? '',
+  );
   const [categories, setCategories] = useState(
     product?.categories?.join(', ') ?? param(params.categories) ?? '',
   );
@@ -330,7 +333,7 @@ export default function CreateScreen() {
   };
 
   return (
-    <Screen>
+    <Screen scrollable={false}>
       <Stack.Screen
         options={{
           title: screenTitle,
@@ -340,7 +343,7 @@ export default function CreateScreen() {
       <KeyboardAvoidingView style={styles.container}>
         <ScrollView
           automaticallyAdjustKeyboardInsets
-          contentContainerStyle={[styles.content, { padding: contentPadding }]}
+          contentContainerStyle={styles.content}
         >
           <View style={[styles.header, isWideLayout && styles.headerWide]}>
             <Text variant='headlineMedium'>
@@ -580,7 +583,6 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     gap: 24,
-    padding: 20,
   },
   header: {
     gap: 8,

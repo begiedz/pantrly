@@ -1,12 +1,11 @@
 import { useStore } from '@tanstack/react-store';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Avatar, Button, Card, Divider, Text } from 'react-native-paper';
 
 import Screen from '@/components/screen';
 import { impactHaptic } from '@/lib/haptics';
 import { getProductImageUri } from '@/lib/images/productImages';
-import { useResponsiveLayout } from '@/lib/layout';
 import { appStore } from '@/lib/store/appStore';
 import { normalizeCategories } from '@/lib/utils';
 
@@ -33,7 +32,8 @@ function DetailRow({ label, value, isLast = false }: DetailRowProps) {
 }
 
 export default function ProductDetailsScreen() {
-  const { width, isWideLayout, contentPadding } = useResponsiveLayout();
+  const { width } = useWindowDimensions();
+  const isWideLayout = width >= 768;
   const params = useLocalSearchParams();
   const id = typeof params.id === 'string' ? params.id : undefined;
 
@@ -90,7 +90,7 @@ export default function ProductDetailsScreen() {
         }}
       />
 
-      <Screen style={[styles.screen, { paddingHorizontal: contentPadding }]}>
+      <Screen scrollable={false} style={styles.screen}>
         {!id || !product ? (
           <View style={styles.emptyState}>
             <Text variant='headlineSmall'>Product not found</Text>

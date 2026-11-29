@@ -61,6 +61,7 @@ export default function PantryCard({ product }: PantryCardProps) {
 
   return (
     <Swipeable
+      containerStyle={{ overflow: 'visible' }}
       overshootRight={false}
       renderRightActions={renderRightActions}
       rightThreshold={40}
