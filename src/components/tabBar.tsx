@@ -1,35 +1,37 @@
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { BottomNavigation } from 'react-native-paper';
 import { softHaptic } from '@/lib/haptics';
 
 export default function TabBar({
-  navigation,
   state,
   descriptors,
   insets,
+  emitter,
+  navigateToTab,
 }: BottomTabBarProps) {
   return (
     <BottomNavigation.Bar
       navigationState={state}
       safeAreaInsets={insets}
       onTabPress={({ route, preventDefault }) => {
-        const event = navigation.emit({
+        const event = emitter.emit({
           type: 'tabPress',
           target: route.key,
           canPreventDefault: true,
         });
-        const isFocused = state.routes[state.index]?.key === route.key;
 
         if (event.defaultPrevented) {
           preventDefault();
           return;
         }
 
+        const isFocused = state.routes[state.index]?.key === route.key;
+
         if (!isFocused) {
           softHaptic();
         }
 
-        navigation.navigate(route.name, route.params);
+        navigateToTab(route.key);
       }}
       renderIcon={({ route, focused, color }) => {
         const { options } = descriptors[route.key];
@@ -51,7 +53,11 @@ export default function TabBar({
           return options.tabBarLabel;
         }
 
-        return typeof options.title === 'string' ? options.title : route.name;
+        return (
+          options.title ??
+          state.routes.find(({ key }) => key === route.key)?.name ??
+          route.key
+        );
       }}
     />
   );

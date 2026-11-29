@@ -248,7 +248,9 @@ export default function Scanner() {
 
   const handleAvailableLensesChanged = useCallback(
     ({ lenses }: AvailableLenses) => {
-      const preferredLens = getPreferredBackLens(lenses);
+      const preferredLens = getPreferredBackLens(
+        lenses.map((lens) => lens.deviceType),
+      );
 
       // only switch when the preferred lens changes so the preview does not jump around on every callback from devices that report lenses repeatedly
       setSelectedLens((currentLens) =>
@@ -437,7 +439,7 @@ export default function Scanner() {
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   topShade: {
     backgroundColor: 'rgba(0, 0, 0, 0.52)',

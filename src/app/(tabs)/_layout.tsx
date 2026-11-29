@@ -18,7 +18,7 @@ export default function TabsLayout() {
           title: 'Pantry',
           tabBarLabel: 'Pantry',
           tabBarIcon: ({ color, size }) => (
-            <Icon source='fridge-outline' color={color} size={size} />
+            <Icon source='fridge-outline' color={color as string} size={size} />
           ),
         }}
       />
@@ -29,7 +29,7 @@ export default function TabsLayout() {
           title: 'Settings',
           tabBarLabel: 'Settings',
           tabBarIcon: ({ color, size }) => (
-            <Icon source='cog-outline' color={color} size={size} />
+            <Icon source='cog-outline' color={color as string} size={size} />
           ),
         }}
       />
