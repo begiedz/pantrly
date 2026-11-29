@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import { Avatar, Card, IconButton, Text } from 'react-native-paper';
+import { Avatar, Card, Icon, Text, useTheme } from 'react-native-paper';
+
 import { impactHaptic, warningHaptic } from '@/lib/haptics';
 import { getProductImageUri } from '@/lib/images/productImages';
 import { removeProduct } from '@/lib/store/appStore';
@@ -12,26 +13,19 @@ type PantryCardProps = {
   product: ProductEntity;
 };
 
-const LeftContent = ({
-  imageUri,
-  size,
-}: {
-  imageUri?: string;
-  size?: number;
-}) =>
-  imageUri ? (
-    <Avatar.Image source={{ uri: imageUri }} size={size} />
-  ) : (
-    <Avatar.Icon icon='image-outline' size={size} />
-  );
-
 export default function PantryCard({ product }: PantryCardProps) {
-  const title = product.name || product.brand;
-  const bestBeforeDate = product.bestBefore
-    ? new Date(product.bestBefore).toLocaleDateString('en-GB')
-    : undefined;
-  const category = capitalize(getCategory(product.categories));
-  const company = product.name ? product.brand : undefined;
+  const { colors } = useTheme();
+  const imageUri = getProductImageUri(product);
+  const title = product.name || product.brand || 'Unnamed product';
+
+  const subtitle = [
+    product.name && product.brand,
+    capitalize(getCategory(product.categories)),
+    product.bestBefore &&
+      new Date(product.bestBefore).toLocaleDateString('en-GB'),
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   const handlePress = () => {
     impactHaptic();
@@ -46,101 +40,65 @@ export default function PantryCard({ product }: PantryCardProps) {
     removeProduct(product.id);
   };
 
-  const renderRightActions = () => (
-    <View style={styles.deleteAction}>
-      <IconButton
-        icon='trash-can-outline'
-        iconColor='#fff'
-        onPress={handleDelete}
-      />
-      <Text variant='labelMedium' style={styles.deleteLabel}>
-        Delete
-      </Text>
-    </View>
-  );
-
   return (
     <Swipeable
       containerStyle={{ overflow: 'visible' }}
       overshootRight={false}
-      renderRightActions={renderRightActions}
       rightThreshold={40}
+      renderRightActions={() => (
+        <Pressable
+          accessibilityRole='button'
+          onPress={handleDelete}
+          style={[styles.deleteAction, { backgroundColor: colors.error }]}
+        >
+          <Icon source='trash-can-outline' size={24} color={colors.onError} />
+          <Text variant='labelMedium' style={{ color: colors.onError }}>
+            Delete
+          </Text>
+        </Pressable>
+      )}
     >
       <Card mode='contained' onPress={handlePress}>
-        <Card.Content style={styles.content}>
-          <View style={styles.row}>
-            <View style={styles.left}>
-              <LeftContent imageUri={getProductImageUri(product)} size={56} />
-            </View>
-
-            <View style={styles.body}>
-              {title && (
-                <Text variant='titleMedium' numberOfLines={1}>
-                  {title}
-                </Text>
-              )}
-
-              {company && (
-                <Text variant='bodySmall' style={styles.meta}>
-                  {company}
-                </Text>
-              )}
-
-              {category && (
-                <Text variant='bodySmall' style={styles.meta}>
-                  {category}
-                </Text>
-              )}
-
-              {bestBeforeDate && (
-                <Text variant='bodySmall' style={styles.meta}>
-                  {bestBeforeDate}
-                </Text>
-              )}
-            </View>
-
-            <View style={styles.right}>
-              <IconButton icon='chevron-right' />
-            </View>
-          </View>
-        </Card.Content>
+        <Card.Title
+          title={title}
+          titleVariant='titleMedium'
+          subtitle={subtitle || undefined}
+          subtitleVariant='bodySmall'
+          subtitleNumberOfLines={3}
+          leftStyle={styles.avatar}
+          left={() =>
+            imageUri ? (
+              <Avatar.Image source={{ uri: imageUri }} size={56} />
+            ) : (
+              <Avatar.Icon icon='image-outline' size={56} />
+            )
+          }
+          right={() => (
+            <Icon
+              source='chevron-right'
+              size={24}
+              color={colors.onSurfaceVariant}
+            />
+          )}
+          rightStyle={{ marginRight: 16 }}
+          style={{ paddingVertical: 12 }}
+        />
       </Card>
     </Swipeable>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    paddingVertical: 14,
-  },
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  left: {
-    marginRight: 16,
-  },
-  body: {
-    flex: 1,
-    gap: 2,
-  },
-  right: {
-    marginLeft: 8,
-  },
-  meta: {
-    opacity: 0.78,
+  avatar: {
+    width: 56,
+    height: 56,
   },
   deleteAction: {
     alignItems: 'center',
-    backgroundColor: '#b3261e',
-    borderRadius: 12,
     justifyContent: 'center',
+    borderRadius: 12,
     marginLeft: 12,
-    paddingHorizontal: 16,
     width: 104,
-  },
-  deleteLabel: {
-    color: '#fff',
-    marginTop: -8,
+    gap: 4,
   },
 });
