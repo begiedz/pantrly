@@ -10,9 +10,10 @@
   },
   "formatter": {
     "enabled": true,
-    "indentStyle": "space"
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
   },
-
   "linter": {
     "enabled": true,
     "rules": {
@@ -27,6 +28,20 @@
         "noUnusedImports": {
           "level": "warn",
           "fix": "safe"
+        },
+        "noReactNativeRawText": {
+          "level": "error",
+          "options": {
+            "skip": ["NativeTabs.Trigger.Label", "NativeTabs.Trigger.Badge"]
+          }
+        }
+      },
+      "suspicious": {
+        "noUnknownAtRules": {
+          "level": "error",
+          "options": {
+            "ignore": ["tailwind", "apply", "config", "screen"]
+          }
         }
       }
     }
@@ -34,9 +49,12 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "jsxQuoteStyle": "single",
-      "indentStyle": "space",
-      "indentWidth": 2
+      "jsxQuoteStyle": "double"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   },
   "assist": {
@@ -47,5 +65,8 @@
       }
     }
   },
-  "tailwind": { "mergeFunctions": ["cn", "clsx"], "variantFunctions": ["cva"] }
+  "tailwind": {
+    "mergeFunctions": ["cn", "clsx", "twMerge"],
+    "variantFunctions": ["cva"]
+  }
 }

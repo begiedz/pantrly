@@ -1,6 +1,6 @@
-import { cn } from '@/lib/utils';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
+import { cn } from '@/lib/utils';
 
 type ScreenProps = {
   children: ReactNode;
@@ -17,23 +17,14 @@ type ScreenProps = {
     }
 );
 
-export function Screen({
-  children,
-  scrollable = true,
-  className,
-  contentClassName,
-}: ScreenProps) {
-
-
+export function Screen({ children, scrollable = true, className, contentClassName }: ScreenProps) {
   if (!scrollable) {
-    return (
-      <View className={cn('flex-1',className)}>{children}</View>
-    );
+    return <View className={cn('flex-1', className)}>{children}</View>;
   }
 
   return (
     <ScrollView
-      className={cn('flex-1',className)}
+      className={cn('flex-1', className)}
       contentContainerClassName={cn('p-4', contentClassName)}
     >
       {children}
