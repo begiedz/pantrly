@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@biomejs/biome':
-        specifier: ^2.6.9
-        version: 2.6.9
       '@react-native-community/datetimepicker':
         specifier: 9.2.1
         version: 9.2.1(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.17)(@react-native/metro-config@0.85.3(@babel/core@7.29.17))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
@@ -111,6 +108,9 @@ importers:
       '@babel/core':
         specifier: ^7.26.0
         version: 7.29.17
+      '@biomejs/biome':
+        specifier: ^2.6.9
+        version: 2.6.9
       '@types/jest':
         specifier: 30.0.0
         version: 30.0.0
