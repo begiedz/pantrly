@@ -3,9 +3,8 @@ import { ScrollView, View } from 'react-native';
 import { cn } from '@/lib/utils';
 
 type ScreenProps = {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
-  safeAreaTop?: boolean;
 } & (
   | {
       scrollable?: true;
@@ -24,6 +23,7 @@ export function Screen({ children, scrollable = true, className, contentClassNam
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       className={cn('flex-1', className)}
       contentContainerClassName={cn('p-4', contentClassName)}
     >

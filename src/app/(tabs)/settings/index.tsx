@@ -1,5 +1,5 @@
-import { View } from 'react-native';
+import { Screen } from '@/components/layout/screen';
 
 export default function SettingsScreen() {
-  return <View className="flex-1 items-center justify-center"></View>;
+  return <Screen />;
 }
