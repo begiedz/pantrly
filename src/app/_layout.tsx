@@ -1,54 +1,25 @@
-import 'react-native-gesture-handler';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { PaperProvider } from 'react-native-paper';
-import Header from '@/components/header';
-import { pantrlyDarkTheme, pantrlyLightTheme } from '@/config/themes';
-import { hydrateProducts } from '@/lib/store/appStore';
+import '@/global.css';
 
-export { ErrorBoundary } from 'expo-router';
+import { NAV_THEME } from '@/lib/theme';
+import { ThemeProvider } from 'expo-router/react-navigation';
+import { PortalHost } from '@rn-primitives/portal';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useColorScheme } from 'nativewind';
+
+export {
+  // Catch any errors thrown by the Layout component.
+  ErrorBoundary,
+} from 'expo-router';
+
 export default function RootLayout() {
-  const isDark = useColorScheme() === 'dark';
-  const theme = isDark ? pantrlyDarkTheme : pantrlyLightTheme;
-  const base = isDark ? DarkTheme : DefaultTheme;
-
-  const navigationTheme = {
-    ...base,
-    colors: {
-      ...base.colors,
-      background: theme.colors.background,
-    },
-  };
-
-  useEffect(() => {
-    void hydrateProducts();
-  }, []);
+  const { colorScheme } = useColorScheme();
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <PaperProvider theme={theme}>
-        <ThemeProvider value={navigationTheme}>
-          <Stack
-            screenOptions={{
-              header: (props) => <Header {...props} />,
-            }}
-          >
-            <Stack.Screen name='(tabs)' options={{ headerShown: false }} />
-            <Stack.Screen name='product/[id]' options={{ title: 'Details' }} />
-            <Stack.Screen
-              name='scanner'
-              options={{
-                title: 'Scanner',
-                presentation: 'containedModal',
-              }}
-            />
-            <Stack.Screen name='create' options={{ title: 'New product' }} />
-            <Stack.Screen name='+not-found' options={{ title: 'Oops!' }} />
-          </Stack>
-        </ThemeProvider>
-      </PaperProvider>
-    </GestureHandlerRootView>
+    <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+      <Stack />
+      <PortalHost />
+    </ThemeProvider>
   );
 }

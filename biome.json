@@ -13,11 +13,19 @@
     "indentStyle": "space"
   },
   "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true
+  "enabled": true,
+  "rules": {
+    "recommended": true,
+    "nursery": {
+      "useSortedClasses": {
+        "level": "warn",
+        "options": {
+          "functions": ["cn", "clsx", "cva"]
+        }
+      }
     }
-  },
+  }
+},
   "javascript": {
     "formatter": {
       "quoteStyle": "single",

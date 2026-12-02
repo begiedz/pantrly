@@ -1,5 +1,6 @@
 import { Link, Stack } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '@/components/ui/text';
 
 export default function NotFoundScreen() {
   return (
@@ -8,7 +9,7 @@ export default function NotFoundScreen() {
       <View>
         <Text>This screen doesn't exist.</Text>
 
-        <Link href='./index'>
+        <Link href="/">
           <Text>Go to home screen!</Text>
         </Link>
       </View>
