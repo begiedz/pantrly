@@ -1,7 +1,25 @@
-import { Lucide } from '@react-native-vector-icons/lucide';
+import { Lucide, type LucideIconName } from '@react-native-vector-icons/lucide';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { Platform } from 'react-native';
 import { useHslColor } from '@/hooks/use-hsl-color';
+import { capitalize } from '@/lib/utils';
+
+type Tab = {
+  name: string;
+  icon: LucideIconName;
+};
+
+const tabs = [
+  { name: 'pantry', icon: 'refrigerator' },
+  { name: 'inventory', icon: 'boxes' },
+  { name: 'shopping', icon: 'shopping-cart' },
+  { name: 'settings', icon: 'settings' },
+] as const satisfies readonly Tab[];
+
+const { Trigger } = NativeTabs;
+const { Label, Icon, VectorIcon } = Trigger;
+
+const lucideIcon = (name: LucideIconName) => <VectorIcon family={Lucide} name={name} />;
 
 export default function AppTabs() {
   const card = useHslColor('--card');
@@ -13,51 +31,24 @@ export default function AppTabs() {
     <NativeTabs
       rippleColor={card}
       backgroundColor={card}
-      indicatorColor={Platform.OS === 'android' ? accent : primary}
+      indicatorColor={accent}
       iconColor={{
         default: mutedForeground,
         selected: primary,
       }}
-      labelStyle={{
-        default: {
-          color: mutedForeground,
+      labelStyle={Platform.select({
+        android: {
+          default: { color: mutedForeground },
+          selected: { color: primary },
         },
-        selected: {
-          color: primary,
-        },
-      }}
+      })}
     >
-      <NativeTabs.Trigger name="pantry">
-        <NativeTabs.Trigger.Label>Pantry</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={<NativeTabs.Trigger.VectorIcon family={Lucide} name="warehouse" />}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="inventory">
-        <NativeTabs.Trigger.Label>Inventory</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={<NativeTabs.Trigger.VectorIcon family={Lucide} name="boxes" />}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="shopping">
-        <NativeTabs.Trigger.Label>Shopping</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={<NativeTabs.Trigger.VectorIcon family={Lucide} name="shopping-cart" />}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={<NativeTabs.Trigger.VectorIcon family={Lucide} name="settings" />}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
+      {tabs.map(({ name, icon }) => (
+        <Trigger key={name} name={name}>
+          <Label>{capitalize(name)}</Label>
+          <Icon src={lucideIcon(icon)} />
+        </Trigger>
+      ))}
     </NativeTabs>
   );
 }
