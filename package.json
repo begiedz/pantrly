@@ -2,6 +2,11 @@
   "name": "pantrly",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "homepage": "https://github.com/begiedz/pantrly",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/begiedz/pantrly.git"
+  },
   "scripts": {
     "dev": "expo start -c",
     "android": "expo start -c --android",
@@ -22,6 +27,7 @@
     "@react-native-vector-icons/lucide": "^14.0.0",
     "@rn-primitives/portal": "~1.4.0",
     "@rn-primitives/slot": "^1.5.2",
+    "@tanstack/react-query": "^5.108.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "expo": "~58.1.1",
