@@ -1,10 +1,11 @@
 import { Stack } from 'expo-router';
-import { Platform } from 'react-native';
+
+import { STACK_SCREEN_OPTIONS } from '@/config/navigation/stack';
 
 export default function SettingsLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ title: 'Settings', headerLargeTitle: Platform.OS === 'ios' }} />
+    <Stack screenOptions={STACK_SCREEN_OPTIONS}>
+      <Stack.Screen name="index" options={{ title: 'Settings' }} />
     </Stack>
   );
 }
